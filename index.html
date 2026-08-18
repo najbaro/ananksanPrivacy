@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101112" media="(prefers-color-scheme: dark)">
+  <title>Facets — поддержка и конфиденциальность</title>
+  <meta name="description" content="Поддержка и политика конфиденциальности приложения Facets — персональной временной шкалы вашей жизни.">
+  <style>
+    :root {
+      --bg: #f4f2ed;
+      --surface: rgba(255, 255, 255, .64);
+      --text: #171819;
+      --muted: #6d6b67;
+      --line: rgba(23, 24, 25, .10);
+      --accent: #6557d9;
+      --accent-soft: rgba(101, 87, 217, .10);
+      --shadow: 0 24px 70px rgba(42, 38, 30, .08);
+      --radius: 28px;
+      --max: 900px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101112;
+        --surface: rgba(255, 255, 255, .055);
+        --text: #f4f2ed;
+        --muted: #a8a6a1;
+        --line: rgba(255, 255, 255, .10);
+        --accent: #9b8cff;
+        --accent-soft: rgba(155, 140, 255, .12);
+        --shadow: none;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% -10%, rgba(155, 140, 255, .12), transparent 34%),
+        radial-gradient(circle at 90% 10%, rgba(224, 143, 124, .10), transparent 30%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent);
+      text-underline-offset: 3px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 750;
+      letter-spacing: -.03em;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 8px 11px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 70px 24px 96px;
+    }
+
+    .hero {
+      padding: 32px 0 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: .01em;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      font-size: clamp(44px, 8vw, 76px);
+      margin: 18px 0 18px;
+      max-width: 760px;
+    }
+
+    .lead {
+      max-width: 700px;
+      font-size: clamp(18px, 2.3vw, 22px);
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-weight: 650;
+      font-size: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .button.primary {
+      color: white;
+      border-color: transparent;
+      background: var(--accent);
+    }
+
+    .section {
+      margin-top: 34px;
+      padding: clamp(24px, 5vw, 46px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin: 0 0 10px;
+    }
+
+    .section h3 {
+      font-size: 19px;
+      margin: 30px 0 8px;
+    }
+
+    .section p,
+    .section li {
+      color: var(--muted);
+    }
+
+    .section ul {
+      padding-left: 20px;
+    }
+
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .note {
+      margin: 24px 0;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .note strong {
+      color: var(--text);
+    }
+
+    .contact {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .contact-row {
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 75%, transparent);
+    }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px 46px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        padding: 12px 16px;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        padding: 7px 9px;
+      }
+
+      main {
+        padding: 42px 16px 72px;
+      }
+
+      .hero {
+        padding-top: 22px;
+      }
+
+      .section {
+        border-radius: 22px;
+      }
+
+      footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">Facets</div>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#about">О приложении</a>
+        <a href="#privacy">Конфиденциальность</a>
+        <a href="#support">Поддержка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <span class="eyebrow">Ваша жизнь на временной шкале</span>
+      <h1>У жизни много граней.</h1>
+      <p class="lead">
+        Facets помогает сохранить важные периоды и события вашей жизни —
+        места, где вы жили, работали и учились, автомобили, проекты,
+        воспоминания и любые другие личные истории — на одной временной шкале.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#privacy">Политика конфиденциальности</a>
+        <a class="button" href="#support">Поддержка</a>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <h2>Политика конфиденциальности</h2>
+      <p class="meta">Последнее обновление: 18 августа 2026 года</p>
+
+      <p>
+        Facets создан как приложение для личного хранения и визуализации
+        информации о различных периодах и событиях жизни пользователя.
+        Мы стремимся к тому, чтобы пользователь сохранял контроль над своей
+        информацией и понимал, где она находится.
+      </p>
+
+      <h3>Какие данные обрабатывает Facets</h3>
+      <p>Пользователь может самостоятельно добавлять в приложение:</p>
+      <ul>
+        <li>названия категорий и записей;</li>
+        <li>даты и периоды;</li>
+        <li>заметки;</li>
+        <li>сведения о местах;</li>
+        <li>ссылки;</li>
+        <li>изображения.</li>
+      </ul>
+      <p>
+        Эти данные используются для работы функций Facets и отображения
+        пользовательской временной шкалы.
+      </p>
+
+      <h3>Локальное хранение</h3>
+      <p>
+        Основные пользовательские данные Facets хранятся локально на устройстве.
+        Для использования приложения не требуется создавать учётную запись.
+        Facets не использует собственный сервер разработчика для хранения
+        пользовательской базы данных.
+      </p>
+
+      <h3>Резервные копии iCloud</h3>
+      <p>
+        Пользователь может вручную создать резервную копию Facets в iCloud.
+        Использование этой функции является добровольным и осуществляется
+        с помощью сервисов Apple. Данные резервной копии не передаются
+        на собственный сервер разработчика Facets.
+      </p>
+
+      <h3>Фотографии и файлы</h3>
+      <p>
+        Facets получает доступ только к тем фотографиям и изображениям,
+        которые пользователь самостоятельно выбирает для добавления.
+        Выбранные изображения используются внутри соответствующих записей
+        и могут быть включены в резервную копию пользователя.
+      </p>
+
+      <h3>Face ID</h3>
+      <p>
+        Facets может использовать системную функцию Face ID для защиты
+        доступа к приложению. Проверка личности выполняется средствами iOS.
+        Facets не получает и не хранит биометрические данные пользователя.
+      </p>
+
+      <h3>Аналитика и реклама</h3>
+      <p>
+        Текущая версия Facets не использует рекламные системы и не передаёт
+        пользовательские данные рекламным сетям. Разработчик не использует
+        содержимое пользовательских записей для рекламной или маркетинговой
+        аналитики.
+      </p>
+
+      <h3>Внешние ссылки</h3>
+      <p>
+        Пользователь может сохранять ссылки на сайты или карты и открывать их
+        из Facets. После перехода на внешний ресурс обработка данных регулируется
+        правилами соответствующего сайта, приложения или сервиса.
+      </p>
+
+      <h3>Удаление данных</h3>
+      <p>
+        Пользователь может удалять созданные записи и категории средствами
+        приложения. Локальные данные также удаляются при удалении приложения
+        с устройства. Управление резервными копиями iCloud осуществляется
+        через сервисы и настройки Apple.
+      </p>
+
+      <h3>Изменения политики</h3>
+      <p>
+        Эта политика может обновляться при изменении функций Facets или способов
+        обработки информации. Актуальная версия публикуется на этой странице.
+      </p>
+
+      <div class="note">
+        <strong>Коротко:</strong> Facets не требует аккаунта, хранит основные
+        данные локально и не использует собственный сервер для хранения вашей
+        личной истории.
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <h2>Поддержка</h2>
+      <p>
+        Если вы столкнулись с ошибкой, хотите предложить улучшение или задать
+        вопрос о работе Facets, напишите разработчику.
+      </p>
+
+      <div class="contact">
+        <div class="contact-row">
+          <strong>Email:</strong>
+          <a href="mailto:clash.bustard.4s@icloud.com">clash.bustard.4s@icloud.com</a>
+        </div>
+      </div>
+
+      <h3>Если вы сообщаете об ошибке</h3>
+      <p>По возможности укажите:</p>
+      <ul>
+        <li>модель iPhone;</li>
+        <li>версию iOS;</li>
+        <li>версию Facets;</li>
+        <li>что вы пытались сделать;</li>
+        <li>что произошло вместо ожидаемого результата.</li>
+      </ul>
+
+      <p>
+        Пожалуйста, не отправляйте личную информацию из Facets, если она
+        не требуется для описания проблемы.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Facets. Все права защищены.
+  </footer>
+</body>
+</html>
